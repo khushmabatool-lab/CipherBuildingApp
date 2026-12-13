@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cipher Studio | Advanced Cryptographic Operations</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <div class="brand">
+            <div class="brand-icon">C</div>
+
+            <div>
+                <h2>Cipher<span>Studio</span></h2>
+                <p>ADVANCED CRYPTOGRAPHIC OPERATIONS</p>
+            </div>
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero">
+
+            <div class="eyebrow">
+                <span></span>
+                CRYPTOGRAPHIC OPERATIONS SYSTEM
+            </div>
+
+            <h1>
+                Transform your messages.<br>
+                <span>Explore encryption.</span>
+            </h1>
+
+            <p>
+                A unified platform for performing encryption and decryption
+                using five different cryptographic algorithms.
+            </p>
+
+        </section>
+
+
+        <!-- ENCRYPTION WORKSPACE -->
+        <section class="workspace">
+
+            <div class="workspace-header">
+
+                <div>
+                    <h2>Encryption Workspace</h2>
+                    <p>Select an algorithm, configure your key and process your message.</p>
+                </div>
+
+                <div class="workspace-badge">
+                    <span></span> SYSTEM ACTIVE
+                </div>
+
+            </div>
+
+
+            <div class="form-grid">
+
+                <div class="form-group full-width">
+
+                    <label for="algorithm">SELECT ALGORITHM</label>
+
+                    <select id="algorithm">
+                        <option value="caesar">Caesar Cipher</option>
+                        <option value="xor">XOR Cipher</option>
+                        <option value="vigenere">Vigenère Cipher</option>
+                        <option value="rail-fence">Rail Fence Cipher</option>
+                        <option value="double-columnar">Double Columnar Transposition</option>
+                    </select>
+
+                    <small id="algorithmDescription">
+                        A substitution technique that shifts each letter by a fixed numerical value.
+                    </small>
+
+                </div>
+
+
+                <div class="form-group full-width">
+
+                    <label for="message">MESSAGE INPUT</label>
+
+                    <textarea
+                        id="message"
+                        placeholder="Enter your plaintext or ciphertext here..."
+                        rows="5"></textarea>
+
+                    <div class="input-footer">
+                        <span>Enter the message you want to process.</span>
+                        <span id="charCount">0 characters</span>
+                    </div>
+
+                </div>
+
+
+                <div class="form-group full-width">
+
+                    <label for="key">ENCRYPTION KEY</label>
+
+                    <input
+                        type="text"
+                        id="key"
+                        placeholder="Enter your encryption key">
+
+                    <small id="keyHint">
+                        Enter a numerical key, for example 3.
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="action-buttons">
+
+                <button class="btn-primary" id="encryptBtn">
+                    <span>Encrypt Message</span>
+                    <span>→</span>
+                </button>
+
+                <button class="btn-secondary" id="decryptBtn">
+                    Decrypt Message
+                </button>
+
+                <button class="btn-clear" id="clearBtn">
+                    Clear
+                </button>
+
+            </div>
+
+
+            <!-- RESULT -->
+            <div class="result-section">
+
+                <div class="result-header">
+
+                    <div>
+                        <h3>Operation Result</h3>
+                        <p>Processed output will be displayed below.</p>
+                    </div>
+
+                    <button id="copyBtn" class="copy-btn" disabled>
+                        Copy Result
+                    </button>
+
+                </div>
+
+                <div id="resultBox" class="result-box">
+
+                    <span id="resultPlaceholder">
+                        Your processed message will appear here...
+                    </span>
+
+                    <pre id="resultText"></pre>
+
+                </div>
+
+                <div id="feedback" class="feedback"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROJECT INFORMATION -->
+        <section class="project-information">
+
+            <details class="project-details">
+
+                <summary>
+
+                    <div>
+                        <h2>Project Information</h2>
+                        <p>Project overview, algorithm details and team members.</p>
+                    </div>
+
+                    <span class="expand-icon">+</span>
+
+                </summary>
+
+
+                <div class="project-content">
+
+                    <!-- PROJECT OVERVIEW -->
+                    <div class="info-block">
+
+                        <h3>Project Overview</h3>
+
+                        <p>
+                            Cipher Studio is a unified cryptographic application
+                            developed using Java and Spring Boot. It provides
+                            encryption and decryption operations through five
+                            different classical cryptographic algorithms.
+                        </p>
+
+                    </div>
+
+
+                    <!-- HOW IT WORKS -->
+                    <div class="info-block">
+
+                        <h3>How It Works</h3>
+
+                        <div class="steps-grid">
+
+                            <div class="step-card">
+                                <span>01</span>
+                                <h4>Enter Message</h4>
+                                <p>Provide the plaintext or ciphertext.</p>
+                            </div>
+
+                            <div class="step-card">
+                                <span>02</span>
+                                <h4>Select Algorithm</h4>
+                                <p>Choose one of the five available algorithms.</p>
+                            </div>
+
+                            <div class="step-card">
+                                <span>03</span>
+                                <h4>Provide Key</h4>
+                                <p>Enter the required key for the selected algorithm.</p>
+                            </div>
+
+                            <div class="step-card">
+                                <span>04</span>
+                                <h4>Process Message</h4>
+                                <p>Encrypt or decrypt and view the result.</p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ALGORITHM DETAILS -->
+                    <div class="info-block">
+
+                        <h3>Algorithm Details</h3>
+
+                        <div class="detail-list">
+
+                            <div class="detail-item">
+                                <h4>01 — Caesar Cipher</h4>
+                                <p>
+                                    A substitution cipher that shifts alphabetic
+                                    characters by a fixed numerical value.
+                                </p>
+                            </div>
+
+                            <div class="detail-item">
+                                <h4>02 — XOR Cipher</h4>
+                                <p>
+                                    Uses the bitwise Exclusive OR operation
+                                    to transform message bytes.
+                                </p>
+                            </div>
+
+                            <div class="detail-item">
+                                <h4>03 — Vigenère Cipher</h4>
+                                <p>
+                                    A polyalphabetic substitution technique
+                                    that uses a repeating keyword.
+                                </p>
+                            </div>
+
+                            <div class="detail-item">
+                                <h4>04 — Rail Fence Cipher</h4>
+                                <p>
+                                    A transposition technique that rearranges
+                                    characters in a zigzag pattern.
+                                </p>
+                            </div>
+
+                            <div class="detail-item">
+                                <h4>05 — Double Columnar Transposition</h4>
+                                <p>
+                                    Applies two consecutive columnar
+                                    transposition operations using separate keys.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TEAM MEMBERS -->
+                    <div class="info-block">
+
+                        <h3>Project Team</h3>
+
+                        <p class="team-intro">
+                            Five members contributing five different
+                            cryptographic algorithms.
+                        </p>
+
+                        <div class="team-grid">
+
+                            <div class="team-card">
+                                <span class="member-number">01</span>
+                                <h4>Khushma Batool</h4>
+                                <p>Caesar Cipher</p>
+                            </div>
+
+                            <div class="team-card">
+                                <span class="member-number">02</span>
+                                <h4>Habiba Shakeel</h4>
+                                <p>XOR Cipher</p>
+                            </div>
+
+                            <div class="team-card">
+                                <span class="member-number">03</span>
+                                <h4>Irsa Arooj</h4>
+                                <p>Vigenère Cipher</p>
+                            </div>
+
+                            <div class="team-card">
+                                <span class="member-number">04</span>
+                                <h4>Amna Amir</h4>
+                                <p>Rail Fence Cipher</p>
+                            </div>
+
+                            <div class="team-card">
+                                <span class="member-number">05</span>
+                                <h4>Areeba Habiba</h4>
+                                <p>Double Columnar Transposition</p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </details>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="footer-brand">
+            Cipher<span>Studio</span>
+        </div>
+
+        <p>
+            A unified cryptographic operations system.
+            Classical algorithms are implemented for demonstration and analysis,
+            not for securing sensitive information.
+        </p>
+
+        <span class="footer-bottom">
+            © 2026 Cipher Studio. All rights reserved.
+        </span>
+
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
